@@ -1,0 +1,15 @@
+CREATE DATABASE banking_db;
+USE banking_db;
+CREATE TABLE accounts (
+  acc_no INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  balance DOUBLE DEFAULT 0
+);
+CREATE TABLE transactions (
+  trans_id INT AUTO_INCREMENT PRIMARY KEY,
+  acc_no INT,
+  type VARCHAR(20),      -- Deposit or Withdraw
+  amount DOUBLE,
+  date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (acc_no) REFERENCES accounts(acc_no)
+);
